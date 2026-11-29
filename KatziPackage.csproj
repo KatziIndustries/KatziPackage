@@ -7,6 +7,9 @@
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IsAotCompatible>true</IsAotCompatible>
+    
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType>none</DebugType>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -20,7 +23,7 @@
   
     <Authors>AaronoLW</Authors>
     <PackageId>KatziPackage</PackageId>
-    <Version>1.0.3</Version>
+    <Version>1.0.5</Version>
     <Description>Simple library for parsing .kpg (KatziPackage) files</Description>
   </PropertyGroup>
   

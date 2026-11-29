@@ -7,7 +7,10 @@ A simple library for parsing and creating .kpg (KatziPackage) files.
 using Katzi.Package;
 
 // To extract information out of a package
-KatziPackage katziPackage = KatziPackager.Parse(".kpg file path");
+KatziPackage katziPackage = KatziPackager.Parse(".kpg file path or stream");
+
+// Don't forget to dispose of the katzipackage
+katziPackage.Dispose();
 
 // To create a package
 KatziPackager.Create("source directory", "output path");

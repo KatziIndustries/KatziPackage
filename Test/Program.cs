@@ -4,10 +4,11 @@ internal static class Program
 {
     public static void Main(string[] args)
     {
-        KatziPackage katziPackage = new("/home/katzi/KatziPackage.kpg");
+        FileStream fileStream = new("/home/katzi/KatziPackage.kpg", FileMode.Open);
+        KatziPackage katziPackage = new(fileStream, "KatziPackage");
 
         Console.WriteLine($"Name: {katziPackage.Metadata.Name}");
-        Console.WriteLine($"Description: {katziPackage.Metadata.Dependencies}");
+        Console.WriteLine($"Description: {katziPackage.Metadata.Description}");
         Console.WriteLine($"Version: {katziPackage.Metadata.Version}");
         Console.WriteLine($"Type: {katziPackage.Metadata.Type}");
         Console.WriteLine($"Url: {katziPackage.Metadata.Url}");

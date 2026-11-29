@@ -18,19 +18,22 @@ public class KatziPackage : IDisposable
     /// Creating an instance of this class will extract the contents of the .kpg into /tmp 
     /// and provide access to it as long as the instance is alive
     /// </summary>
-    public KatziPackage(string filePath)
+    public KatziPackage(string filePath) : this(File.OpenRead(filePath), Path.GetFileNameWithoutExtension(filePath))
     {
         if (!File.Exists(filePath))
             throw new FileNotFoundException($"KatziPackage at '{filePath}' could not be found");
+    }
 
-        TemporaryFilePath = Path.Combine("/tmp", "kpm-temp-" + Path.GetFileNameWithoutExtension(filePath));
-        if (Directory.Exists(TemporaryFilePath))
+
+    public KatziPackage(Stream stream, string packageName)
+    {
+        TemporaryFilePath = Path.Combine("/tmp", $"kpm-temp-{packageName}");
+
+        using (stream)
+        using (ZipArchive archive = new(stream))
         {
-            Directory.Delete(TemporaryFilePath, true);
+            archive.ExtractToDirectory(TemporaryFilePath);
         }
-
-        ZipArchive archive = new(new FileStream(filePath, FileMode.Open));
-        archive.ExtractToDirectory(TemporaryFilePath);
 
         Logo = GetLogo();
         Metadata = new(File.ReadAllText(Path.Combine(TemporaryFilePath, "metadata")));
@@ -65,51 +68,6 @@ public class KatziPackage : IDisposable
         return File.ReadAllBytes(logoPath);
     }
 
-    //private void Parse(string filePath)
-    //{
-    //    ZipArchive archive = ZipFile.OpenRead(filePath);
-
-    //    foreach (var entry in archive.Entries)
-    //    {
-    //        byte[] content = ExtractZipEntryContents(entry);
-    //        string contentString = Encoding.UTF8.GetString(content);
-
-    //        switch (entry.FullName)
-    //        {
-    //            case "metadata": Metadata = new(contentString); break;
-    //            case var name when name.StartsWith("logo"): Logo = content; break;
-    //            case "files/": Files = new(); break;
-    //            case "install.sh": InstallScript = contentString; break;
-    //            case "uninstall.sh": UninstallScript = contentString; break;
-    //            case "build.sh": BuildScript = contentString; break;
-    //            case "version.sh": VersionScript = contentString; break;
-    //        }
-    //    }
-    //}
-
-    //private void Verify()
-    //{
-    //    bool error = false;
-
-    //    if (Metadata == null) { error = true; Console.WriteLine("Missing metadata"); }
-    //    if (Logo == null) { error = true; Console.WriteLine("Missing logo"); }
-    //    if (InstallScript == null) { error = true; Console.WriteLine("Missing install.sh"); }
-
-    //    if (error)
-    //        throw new Exception("Files are missing");
-    //}
-
-    //private byte[] ExtractZipEntryContents(ZipArchiveEntry entry)
-    //{
-    //    Stream stream = entry.Open();
-
-    //    byte[] buffer = new byte[entry.Length];
-    //    stream.ReadExactly(buffer);
-
-    //    stream.Dispose();
-
-    //    return buffer;
-    //}
 
     ~KatziPackage()
     {
