@@ -33,6 +33,9 @@ public class KatziPackage : IDisposable
     {
         TemporaryFilePath = Path.Combine("/tmp", $"kpm-temp-{packageName}");
 
+        if (!Directory.Exists(TemporaryFilePath))
+            Directory.CreateDirectory(TemporaryFilePath);
+
         using (stream)
         using (ZipArchive archive = new(stream))
         {
