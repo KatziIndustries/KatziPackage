@@ -25,6 +25,10 @@ public class KatziPackage : IDisposable
     }
 
 
+    /// <summary>
+    /// Creating an instance of this class will extract the contents of the .kpg into /tmp 
+    /// and provide access to it as long as the instance is alive
+    /// </summary>
     public KatziPackage(Stream stream, string packageName)
     {
         TemporaryFilePath = Path.Combine("/tmp", $"kpm-temp-{packageName}");
