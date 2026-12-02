@@ -83,6 +83,7 @@ public class KatziPackage : IDisposable
 
     public void Dispose()
     {
-        Directory.Delete(TemporaryFilePath, true);
+        if (Directory.Exists(TemporaryFilePath))
+            Directory.Delete(TemporaryFilePath, true);
     }
 }
