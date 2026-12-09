@@ -1,6 +1,6 @@
 # KatziPackage
 
-A simple library for parsing and creating .kpg (KatziPackage) files.
+A simple library for creating and verifying and stuff .kpg (KatziPackage) files
 
 # Usage
 ```
@@ -22,7 +22,7 @@ KatziPackager.GetUnknownFiles("directory");
 // Get missing required files lol
 KatziPackager.GetMissingRequiredFiles("directory");
 
-// Get missing optional files lol
+// Get missing optional files
 KatziPackager.GetMissingOptionalFiles("directory");
 ```
 

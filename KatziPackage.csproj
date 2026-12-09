@@ -23,8 +23,8 @@
   
     <Authors>AaronoLW</Authors>
     <PackageId>KatziPackage</PackageId>
-    <Version>1.0.7</Version>
-    <Description>Simple library for parsing .kpg (KatziPackage) files</Description>
+    <Version>1.0.8</Version>
+    <Description>A simple library for creating and verifying and stuff .kpg (KatziPackage) files</Description>
   </PropertyGroup>
   
   <ItemGroup>
