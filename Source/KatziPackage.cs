@@ -6,7 +6,6 @@ namespace Katzi.Package;
 public class KatziPackage : IDisposable
 {
     public readonly Metadata Metadata;
-    public readonly byte[] Logo;
     public DirectoryInfo Files;
 
     public readonly string? PreInstallScript;
@@ -42,7 +41,6 @@ public class KatziPackage : IDisposable
             archive.ExtractToDirectory(TemporaryFilePath);
         }
 
-        Logo = GetLogo();
         Metadata = new(File.ReadAllText(Path.Combine(TemporaryFilePath, "metadata")));
         Files = new(Path.Combine(TemporaryFilePath, "files"));
 
@@ -54,27 +52,6 @@ public class KatziPackage : IDisposable
         if (File.Exists(postinstallPath))
             PostInstallScript = File.ReadAllText(postinstallPath);
     }
-
-    private byte[] GetLogo()
-    {
-        string logoPath = "";
-        foreach (string file in Directory.GetFiles(TemporaryFilePath))
-        {
-            if (Path.GetFileName(file).StartsWith("logo"))
-            {
-                logoPath = file;
-                break;
-            }
-        }
-
-        if (logoPath == string.Empty)
-        {
-            throw new FileNotFoundException("Failed to find logo in .kpg");
-        }
-
-        return File.ReadAllBytes(logoPath);
-    }
-
 
     ~KatziPackage()
     {

@@ -6,7 +6,6 @@ public static class KatziPackager
 {
     public static readonly string[] RequiredFiles = [
         "metadata",
-        "logo",
         "files/"
     ];
 
@@ -98,11 +97,7 @@ public static class KatziPackager
                 if (Directory.Exists(s))
                     return GetDirectoryName(s) + "/";
 
-                string fileName = Path.GetFileName(s);
-                if (fileName.StartsWith("logo"))
-                    return "logo";
-
-                return fileName;
+                return Path.GetFileName(s);
             })];
     }
 
