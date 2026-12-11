@@ -33,7 +33,14 @@ public class KatziPackage : IDisposable
         TemporaryFilePath = Path.Combine("/tmp", $"kpm-temp-{packageName}");
 
         if (!Directory.Exists(TemporaryFilePath))
+        {
             Directory.CreateDirectory(TemporaryFilePath);
+        }
+        else
+        {
+            Directory.Delete(TemporaryFilePath, true);
+            Directory.CreateDirectory(TemporaryFilePath);
+        }
 
         using (stream)
         using (ZipArchive archive = new(stream))
@@ -45,17 +52,13 @@ public class KatziPackage : IDisposable
         Files = new(Path.Combine(TemporaryFilePath, "files"));
 
         string preinstallPath = Path.Combine(TemporaryFilePath, "preinstall.sh");
+
         if (File.Exists(preinstallPath))
             PreInstallScript = File.ReadAllText(preinstallPath);
 
         string postinstallPath = Path.Combine(TemporaryFilePath, "postinstall.sh");
         if (File.Exists(postinstallPath))
             PostInstallScript = File.ReadAllText(postinstallPath);
-    }
-
-    ~KatziPackage()
-    {
-        Dispose();
     }
 
     public void Dispose()

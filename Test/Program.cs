@@ -26,9 +26,5 @@ internal static class Program
         {
             Console.WriteLine($"- {file.FullName}");
         }
-
-        Console.ReadLine();
-
-        katziPackage.Dispose();
     }
 }
