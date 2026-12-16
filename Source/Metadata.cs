@@ -2,6 +2,15 @@ namespace Katzi.Package;
 
 public class Metadata
 {
+    public static readonly string[] Required = [
+        "Name",
+        "Description",
+        "Version",
+        "Type",
+        "Url",
+        "Architecture",
+    ];
+
 #nullable disable
     public string Name { get; private set; }
     public string Description { get; private set; }
@@ -22,7 +31,7 @@ public class Metadata
         string[] lines = metadata.Split("\n");
         for (int i = 0; i < lines.Length; i++)
         {
-            string line = lines[i];
+            string line = lines[i].Trim();
 
             if (line == string.Empty)
                 continue;
@@ -50,5 +59,24 @@ public class Metadata
     private string[] ParseDependencies(string dependenciesString)
     {
         return [.. dependenciesString.Split(',').Select(s => s.Trim())];
+    }
+
+    public static List<string> GetMissingEntries(string metadata)
+    {
+        List<string> missings = Required.ToList();
+        List<string> found = [];
+
+        foreach (string line in metadata.Split('\n'))
+        {
+            foreach (string missing in missings)
+            {
+                if (line.Trim().StartsWith(missing))
+                {
+                    found.Add(missing);
+                }
+            }
+        }
+
+        return missings.Except(found).ToList();
     }
 }
