@@ -6,9 +6,10 @@ public class Metadata
     public string Name { get; private set; }
     public string Description { get; private set; }
     public string Version { get; private set; }
-    public KatziPackageType Type { get; private set; }
+    public PackageType Type { get; private set; }
     public string Url { get; private set; }
     public string[] Dependencies { get; private set; } = [];
+    public PackageArchitecture Architecture { get; private set; }
 #nullable enable
 
     public Metadata(string metadata)
@@ -38,8 +39,9 @@ public class Metadata
                 case "Name": Name = value; break;
                 case "Description": Description = value; break;
                 case "Version": Version = value; break;
-                case "Type": Type = Enum.Parse<KatziPackageType>(value); break;
+                case "Type": Type = Enum.Parse<PackageType>(value); break;
                 case "Url": Url = value; break;
+                case "Architecture": Architecture = Enum.Parse<PackageArchitecture>(value); break;
                 case "Depends": Dependencies = ParseDependencies(value); break;
             }
         }

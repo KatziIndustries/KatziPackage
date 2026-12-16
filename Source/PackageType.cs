@@ -1,6 +1,6 @@
 namespace Katzi.Package;
 
-public enum KatziPackageType
+public enum PackageType
 {
     Application,
     Library,
