@@ -4,16 +4,24 @@ internal static class Program
 {
     public static void Main(string[] args)
     {
-        string katzipackage =
-        """
-        Name: Aaron
-        Version: 1.0
-        """;
+        //string katzipackage =
+        //"""
+        //Name: Aaron
+        //Version: 1.0
+        //""";
 
-        foreach (string missing in Metadata.GetMissingEntries(katzipackage))
+        PackageVerificationReport report = KatziPackager.Verify("/home/katzi/KatziPackage2-1.0.0:noarch");
+
+        foreach (string error in report.CriticalErrors)
         {
-            Console.WriteLine(missing);
+            Console.WriteLine(error);
         }
+
+        foreach (string error in report.NonCriticalErrors)
+        {
+            Console.WriteLine(error);
+        }
+
 
         //FileStream fileStream = new("/home/katzi/KatziPackage.kpg", FileMode.Open);
         //KatziPackage katziPackage = new(fileStream, "KatziPackage");
