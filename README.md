@@ -3,7 +3,7 @@
 A simple library for creating and verifying and stuff .kpg (KatziPackage) files
 
 # Usage
-```
+```csharp
 using Katzi.Package;
 
 // To extract information out of a package
@@ -16,14 +16,7 @@ katziPackage.Dispose();
 KatziPackager.Create("source directory", "output path");
 
 // Verifying package integrity
-// Get all unrecognized files
-KatziPackager.GetUnknownFiles("directory");
-
-// Get missing required files lol
-KatziPackager.GetMissingRequiredFiles("directory");
-
-// Get missing optional files
-KatziPackager.GetMissingOptionalFiles("directory");
+PackageVerificationReport report = KatziPackager.Verify("package path");
 ```
 
 # Including in your project

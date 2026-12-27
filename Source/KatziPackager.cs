@@ -126,7 +126,7 @@ public static class KatziPackager
     /// <summary>
     /// Returns all unknown files
     /// </summary>
-    public static string[] GetUnknownFiles(string directoryPath)
+    private static string[] GetUnknownFiles(string directoryPath)
     {
         string[] entries = FormatEntries(directoryPath);
 
@@ -141,7 +141,7 @@ public static class KatziPackager
     /// <summary>
     /// Returns all missing required files
     /// </summary>
-    public static string[] GetMissingRequiredFiles(string directoryPath)
+    private static string[] GetMissingRequiredFiles(string directoryPath)
     {
         if (!Directory.Exists(directoryPath))
             throw new DirectoryNotFoundException($"Couldn't find directory at '{directoryPath}'");
@@ -159,7 +159,7 @@ public static class KatziPackager
     /// <summary>
     /// Returns all missing optional files
     /// </summary>
-    public static string[] GetMissingOptionalFiles(string directoryPath)
+    private static string[] GetMissingOptionalFiles(string directoryPath)
     {
         if (!Directory.Exists(directoryPath))
             throw new DirectoryNotFoundException($"Couldn't find directory at '{directoryPath}'");
