@@ -7,7 +7,6 @@ public class Metadata
         "Description",
         "Version",
         "Type",
-        "Url",
         "Architecture",
     ];
 
@@ -16,10 +15,11 @@ public class Metadata
     public string Description { get; private set; }
     public string Version { get; private set; }
     public PackageType Type { get; private set; }
-    public string Url { get; private set; }
     public string[] Dependencies { get; private set; } = [];
     public PackageArchitecture Architecture { get; private set; }
 #nullable enable
+
+    public string? Url { get; private set; }
 
     public Metadata(string metadata)
     {

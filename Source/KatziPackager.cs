@@ -12,7 +12,6 @@ public static class KatziPackager
     public static readonly string[] OptionalFiles = [
         "preinstall.sh",
         "postinstall.sh",
-        "version.sh"
     ];
 
     public static KatziPackage Parse(string filePath)
