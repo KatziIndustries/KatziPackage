@@ -10,17 +10,36 @@ internal static class Program
         //Version: 1.0
         //""";
 
-        PackageVerificationReport report = KatziPackager.Verify("/home/katzi/KatziPackage2-1.0.0:noarch");
+        //PackageVerificationReport report = KatziPackager.Verify("/home/katzi/KatziPackage2-1.0.0:noarch");
 
-        foreach (string error in report.CriticalErrors)
-        {
-            Console.WriteLine(error);
-        }
+        //string directoryPath = "/home/katzi/Miau";
+        //string outputPath = null;
 
-        foreach (string error in report.NonCriticalErrors)
-        {
-            Console.WriteLine(error);
-        }
+        //string destination;
+
+        //if (outputPath != null)
+        //{
+        //    if (outputPath.EndsWith(".kpg"))
+        //        destination = outputPath;
+        //    else
+        //        destination = Path.Combine(outputPath, GetDirectoryName(directoryPath) + ".kpg");
+        //}
+        //else
+        //{
+        //    destination = Path.Combine(Directory.GetParent(directoryPath)!.FullName, GetDirectoryName(directoryPath) + ".kpg");
+        //}
+
+        //Console.WriteLine(destination);
+
+        //foreach (string error in report.CriticalErrors)
+        //{
+        //    Console.WriteLine(error);
+        //}
+
+        //foreach (string error in report.NonCriticalErrors)
+        //{
+        //    Console.WriteLine(error);
+        //}
 
 
         //FileStream fileStream = new("/home/katzi/KatziPackage.kpg", FileMode.Open);
@@ -45,5 +64,10 @@ internal static class Program
         //{
         //Console.WriteLine($"- {file.FullName}");
         //}
+    }
+
+    private static string GetDirectoryName(string directoryPath)
+    {
+        return directoryPath.TrimEnd('/')[(directoryPath.LastIndexOf("/") + 1)..directoryPath.Length];
     }
 }

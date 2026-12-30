@@ -35,7 +35,21 @@ public static class KatziPackager
             GetMissingRequiredFiles(directoryPath).Length > 0)
             return null;
 
-        string destination = Path.Combine(outputPath ?? Directory.GetParent(directoryPath)!.FullName, GetDirectoryName(directoryPath) + ".kpg");
+
+        string destination;
+
+        if (outputPath != null)
+        {
+            if (outputPath.EndsWith(".kpg"))
+                destination = outputPath;
+            else
+                destination = Path.Combine(outputPath, GetDirectoryName(directoryPath) + ".kpg");
+        }
+        else
+        {
+            destination = Path.Combine(Directory.GetParent(directoryPath)!.FullName, GetDirectoryName(directoryPath) + ".kpg");
+        }
+
         ZipFile.CreateFromDirectory(directoryPath, destination);
 
         return destination;
